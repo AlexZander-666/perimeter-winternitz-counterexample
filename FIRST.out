@@ -1,0 +1,11 @@
+rectangle 1x1: x/w=1/2, Qleft=direct arc share=1/2
+rectangle 1x1: x/w=1/4, Qleft=direct arc share=3/8
+delete only right atom: mass(nu)=1/2 -> REJECT
+rectangle 3x2: x/w=1/2, Qleft=direct arc share=1/2
+rectangle 3x2: x/w=1/4, Qleft=direct arc share=7/20
+b=4c: median = both branches = 3c ; a=9/2,c=1 gives 6/19
+endpoint and zero-denominator controls PASS
+mixture [basis 1,sqrt(26),sqrt(101)] mass(L)=mass(R)=T=(1,2,1)
+T*D = 5 ; centered moment = 0 ; mean = 1/2 ; T*Qleft = 1+sqrt(26)
+3T-10T*Qleft = -7-4sqrt(26)+3sqrt(101) in 68/25 279/100
+all four weights strictly positive; original CDF integrals agree; trigger PASS

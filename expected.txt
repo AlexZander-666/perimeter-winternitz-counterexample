@@ -1,0 +1,136 @@
+def Winternitz.Claim : Prop :=
+∀ (S : Set Plane),
+  IsCompact S →
+    Convex ℝ S →
+      (interior S).Nonempty →
+        ∀ (a b c : ℝ),
+          a ≠ 0 ∨ b ≠ 0 →
+            a * WithLp.fst (Winternitz.center S) + b * WithLp.snd (Winternitz.center S) = c →
+              3 / 10 * length (frontier S) ≤ length (side S a b c)
+def Winternitz.center : Set Plane → Plane :=
+fun S => pt ((∫ (p : Plane) in S, WithLp.fst p) / volume.real S) ((∫ (p : Plane) in S, WithLp.snd p) / volume.real S)
+def Winternitz.side : Set Plane → ℝ → ℝ → ℝ → Set Plane :=
+fun S a b c => frontier S ∩ {p | a * WithLp.fst p + b * WithLp.snd p ≤ c}
+def Winternitz.K : Set Plane :=
+{p | 0 ≤ WithLp.snd p ∧ 10 * (WithLp.fst p - 1) ≤ WithLp.snd p ∧ WithLp.snd p ≤ 5 * WithLp.fst p}
+def Winternitz.length : Set Plane → ℝ :=
+fun S => μH[1].real S
+Plane : Type
+'Winternitz.Plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+pt : ℝ → ℝ → Plane
+'Winternitz.pt' depends on axioms: [propext, Classical.choice, Quot.sound]
+K : Set Plane
+'Winternitz.K' depends on axioms: [propext, Classical.choice, Quot.sound]
+Winternitz.center : Set Plane → Plane
+'Winternitz.center' depends on axioms: [propext, Classical.choice, Quot.sound]
+length : Set Plane → ℝ
+'Winternitz.length' depends on axioms: [propext, Classical.choice, Quot.sound]
+side : Set Plane → ℝ → ℝ → ℝ → Set Plane
+'Winternitz.side' depends on axioms: [propext, Classical.choice, Quot.sound]
+Claim : Prop
+'Winternitz.Claim' depends on axioms: [propext, Classical.choice, Quot.sound]
+width : ℝ → ℝ
+'Winternitz.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+fibre : ∀ (x : ℝ) (f : ℝ → ℝ), ∫ (y : ℝ), K.indicator (fun p => f (WithLp.fst p)) (pt x y) = width x * f x
+'Winternitz.fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+fibre_integral : IsCompact K →
+  ∀ {f : ℝ → ℝ}, Continuous f → ∫ (p : Plane) in K, f (WithLp.fst p) = ∫ (x : ℝ), width x * f x
+'Winternitz.fibre_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+width_reflect : ∀ (x : ℝ), width (2 - x) = width x
+'Winternitz.width_reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+centered_integral : IsCompact K → ∫ (p : Plane) in K, WithLp.fst p - 1 = 0
+'Winternitz.centered_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+center_fst_of : IsCompact K → (interior K).Nonempty → WithLp.fst (Winternitz.center K) = 1
+'Winternitz.center_fst_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+closed_K : IsClosed K
+'Winternitz.closed_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+compact_K : IsCompact K
+'Winternitz.compact_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+convex_K : Convex ℝ K
+'Winternitz.convex_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+vertical_dist : ∀ (p : Plane) (h : ℝ), dist (pt (WithLp.fst p) (WithLp.snd p + h)) p = |h|
+'Winternitz.vertical_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+mem_interior_K : ∀ (p : Plane),
+  p ∈ interior K ↔ 0 < WithLp.snd p ∧ 10 * (WithLp.fst p - 1) < WithLp.snd p ∧ WithLp.snd p < 5 * WithLp.fst p
+'Winternitz.mem_interior_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+interior_K : (interior K).Nonempty
+'Winternitz.interior_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+center_fst : WithLp.fst (Winternitz.center K) = 1
+'Winternitz.center_fst' depends on axioms: [propext, Classical.choice, Quot.sound]
+edge : ℝ → ℝ → ℝ → Set Plane
+'Winternitz.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+edge_segment : ∀ (x h m : ℝ), edge x h m = segment ℝ (pt x h) (pt (x + 1) (h + m))
+'Winternitz.edge_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+side_left : side K 1 0 1 = edge 0 0 0 ∪ edge 0 0 5
+'Winternitz.side_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+side_right : side K (-1) 0 (-1) = edge 1 0 10 ∪ edge 1 5 5
+'Winternitz.side_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+whole_boundary : frontier K = side K 1 0 1 ∪ side K (-1) 0 (-1)
+'Winternitz.whole_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+edge_meas : ∀ (x h m : ℝ), MeasurableSet (edge x h m)
+'Winternitz.edge_meas' depends on axioms: [propext, Classical.choice, Quot.sound]
+edge_finite : ∀ (x h m : ℝ), μH[1] (edge x h m) ≠ ∞
+'Winternitz.edge_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+edge_length : ∀ (x h m : ℝ), length (edge x h m) = √(1 + m ^ 2)
+'Winternitz.edge_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+@coord_ext : ∀ {p q : Plane}, WithLp.fst p = WithLp.fst q → WithLp.snd p = WithLp.snd q → p = q
+'Winternitz.coord_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+@edge_cross : ∀ {x h k m n : ℝ}, m ≠ n → (edge x h m ∩ edge x k n).Subsingleton
+'Winternitz.edge_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+edge_pair : ∀ (x h k m n : ℝ), m ≠ n → length (edge x h m ∪ edge x k n) = √(1 + m ^ 2) + √(1 + n ^ 2)
+'Winternitz.edge_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+length_left : length (side K 1 0 1) = 1 + √26
+'Winternitz.length_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+length_right : length (side K (-1) 0 (-1)) = √101 + √26
+'Winternitz.length_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+cut_points : side K 1 0 1 ∩ side K (-1) 0 (-1) = {pt 1 0, pt 1 5}
+'Winternitz.cut_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+sides_disjoint_ae : AEDisjoint μH[1] (side K 1 0 1) (side K (-1) 0 (-1))
+'Winternitz.sides_disjoint_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+perimeter : length (frontier K) = 1 + 2 * √26 + √101
+'Winternitz.perimeter' depends on axioms: [propext, Classical.choice, Quot.sound]
+strict_gap : 10 * (1 + √26) < 3 * (1 + 2 * √26 + √101)
+'Winternitz.strict_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+cut_through_center : 1 * WithLp.fst (Winternitz.center K) + 0 * WithLp.snd (Winternitz.center K) = 1
+'Winternitz.cut_through_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+violates : length (side K 1 0 1) < 3 / 10 * length (frontier K)
+'Winternitz.violates' depends on axioms: [propext, Classical.choice, Quot.sound]
+counterexample : ¬Claim
+'Winternitz.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+boundary_positive : 0 < length (frontier K)
+'Winternitz.boundary_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+boundary_finite : μH[1] (frontier K) ≠ ∞
+'Winternitz.boundary_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+ratio_lt : length (side K 1 0 1) / length (frontier K) < 3 / 10
+'Winternitz.ratio_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+horizontal_fibre : ∀ (y : ℝ) (f : ℝ → ℝ),
+  ∫ (x : ℝ), K.indicator (fun p => f (WithLp.snd p)) (pt x y) = (Icc 0 10).indicator (fun t => (1 - t / 10) * f t) y
+'Winternitz.horizontal_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+@horizontal_integral : ∀ {f : ℝ → ℝ},
+  Continuous f → ∫ (p : Plane) in K, f (WithLp.snd p) = ∫ (y : ℝ) in 0..10, (1 - y / 10) * f y
+'Winternitz.horizontal_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+area : volume.real K = 5
+'Winternitz.area' depends on axioms: [propext, Classical.choice, Quot.sound]
+moment_y : ∫ (p : Plane) in K, WithLp.snd p = 50 / 3
+'Winternitz.moment_y' depends on axioms: [propext, Classical.choice, Quot.sound]
+center_exact : Winternitz.center K = pt 1 (10 / 3)
+'Winternitz.center_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+center_interior : Winternitz.center K ∈ interior K
+'Winternitz.center_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+witness : ∃ S a b c,
+  IsCompact S ∧
+    Convex ℝ S ∧
+      (interior S).Nonempty ∧
+        volume.real S = 5 ∧
+          Winternitz.center S = pt 1 (10 / 3) ∧
+            Winternitz.center S ∈ interior S ∧
+              (a ≠ 0 ∨ b ≠ 0) ∧
+                a * WithLp.fst (Winternitz.center S) + b * WithLp.snd (Winternitz.center S) = c ∧
+                  0 < length (frontier S) ∧
+                    μH[1] (frontier S) ≠ ∞ ∧
+                      side S a b c ∩ side S (-a) (-b) (-c) = {pt 1 0, pt 1 5} ∧
+                        length (side S a b c) = 1 + √26 ∧
+                          length (side S (-a) (-b) (-c)) = √101 + √26 ∧
+                            length (frontier S) = 1 + 2 * √26 + √101 ∧
+                              length (side S a b c) / length (frontier S) < 3 / 10
+'Winternitz.witness' depends on axioms: [propext, Classical.choice, Quot.sound]

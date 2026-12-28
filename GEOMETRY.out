@@ -1,0 +1,7 @@
+area = 5 ; G = 1 10/3 ; x=1 intersections (1,0), (1,5)
+ordered squared segment lengths left/right = [1,26], [101,26]; chord not counted
+left fraction bounded by 6099019513592/21247914648307 6099019513593/21247914648305
+lower bound on 3*perimeter-10*left = 550709761797/200000000000
+cell 0: Wprime=5 ; T*mu,T*nu coefficients in (1,sqrt26,sqrt101) = (12, 2, 0) (-8, 2, 0)
+cell 1: Wprime=-5 ; T*mu,T*nu coefficients in (1,sqrt26,sqrt101) = (-10, 2, 2) (10, 2, 2)
+zero endpoint heights; concave top, convex bottom; both densities match the fixed mixture: PASS

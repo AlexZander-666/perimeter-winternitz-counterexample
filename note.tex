@@ -1,0 +1,139 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor}
+\definecolor{sea}{RGB}{0,94,99}
+\usepackage[colorlinks,urlcolor=sea,citecolor=sea,linkcolor=sea,
+pdftitle={A counterexample to the Perimeter Winternitz Conjecture},
+pdfauthor={Bowen Zuo and Xiaojuan Luo}]{hyperref}
+\newtheorem*{result}{Counterexample}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{plain}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries A counterexample to the\\[4pt] Perimeter Winternitz Conjecture\par}
+\medskip
+{\large Bowen Zuo \quad and \quad Xiaojuan Luo\par}
+East China University of Science and Technology\\
+{\small 28 December 2026 \quad $\cdot$ \quad Version 1.0.0}
+\end{center}
+\textbf{Abstract.}
+A median of the triangle with vertices $(0,0),(1,0),(2,10)$ cuts off
+less than three tenths of the perimeter. This disproves the lower
+bound in both Theorem~1 and the concluding conjecture of Berele and
+Catoiu \cite{BC}. We locate the error in the minimization and explain
+why the limiting example with side ratios $5:4:1$ does not detect it.
+
+\section*{1. A median and two boundary arcs}
+Let $K$ be a compact convex set in the Euclidean plane with nonempty
+interior. Write $G$ for its area centroid. For a closed half-plane $H$
+whose bounding line passes through $G$, put
+\[
+ q(K,H)=\frac{\mathcal H^1(\partial K\cap H)}{\mathcal H^1(\partial K)}.
+\]
+Here $\mathcal H^1$ denotes length. Only the original boundary counts.
+The lower bound proposed in \cite[p.~7]{BC} requires $q(K,H)\ge 3/10$
+for every such $K$ and $H$. Both orientations of a line are allowed.
+
+\begin{result}
+Let $K$ be the closed triangle with vertices $U=(0,0)$, $V=(1,0)$,
+$W=(2,10)$, and let $H=\{(x,y):x\le1\}$. Then
+\[
+ q(K,H)=\frac{1+\sqrt{26}}{1+2\sqrt{26}+\sqrt{101}}<\frac3{10}.
+\]
+\end{result}
+\begin{center}
+\setlength{\unitlength}{22pt}
+\begin{picture}(11,3.15)(-0.5,-0.55)
+\put(0,0){\pdfliteral{q 0.75 w 0 0 0 RG 109.59 21.92 m 219.18 43.84 l 0 21.92 l S
+0.4 w [3 2] 0 d 0 21.92 m 109.59 21.92 l S
+[] 0 d 0 .37 .39 RG 2.3 w 1 J 1 j 0 21.92 m 0 0 l 109.59 21.92 l S Q}}
+\put(3.3333,1){\circle*{0.15}}
+\put(5,1){\circle*{0.12}}
+\put(-0.35,-0.32){$U$}
+\put(-0.38,1.1){$V$}
+\put(10.1,1.93){$W$}
+\put(4.95,0.42){$M$}
+\put(3.12,1.48){$G$}
+\end{picture}\\
+{\small The coordinates are interchanged for display. The thick arc is $VUM$.}
+\end{center}
+\begin{proof}
+The area is $5$, and the centroid is $(U+V+W)/3=(1,10/3)$.
+The line $x=1$ joins $V$ to the midpoint $M=(1,5)$ of $UW$.
+Thus $G$ lies strictly between the two boundary intersections.
+The arc in $H$ consists of $VU$ and $UM$, of lengths $1$ and $\sqrt{26}$.
+The complementary arc consists of $VW$ and $WM$, of lengths $\sqrt{101}$
+and $\sqrt{26}$. The two common endpoints have zero length. If $P$ is
+the perimeter and $L$ is the first arc length, then
+\[
+ 3P-10L=3\sqrt{101}-4\sqrt{26}-7>30-22-7=1,
+\]
+since $\sqrt{101}>10$ and $\sqrt{26}<11/2$.
+\end{proof}
+In particular the minimum over centroid cuts of this triangle is at most
+$q(K,H)$. We need no optimality property of the chosen median.
+
+\newpage
+\section*{2. The missing corner}
+Write $a\ge b\ge c$ for the side lengths and normalize $a+b+c=1$.
+In the proof of Theorem~1 of \cite[p.~7]{BC}, the branch for $b>4c$
+is $F(b,c)=c+b/2$. The corner $(b,c)=(1/2,0)$ of the closure therefore
+gives $1/4$. The axes in Figure~4 of \cite{BC} are ordered $(c,b)$.
+The inference that the corner values give a minimum of $3/10$ fails.
+
+This corner is accessible. For $0<c<1/9$, take $a=b=(1-c)/2$.
+The triangle inequalities are strict, and $b>4c$. A median to a side
+of length $b$ cuts off an arc of length $c+b/2=1/4+3c/4$, which tends
+to $1/4$. Only positive $c$ give triangles here. We do not determine
+the best universal lower bound.
+
+\section*{3. What the limiting example shows}
+For comparison, the shortest fraction still tends to $3/10$ when
+$a:b:c\to5:4:1$. To see this, take the two sides meeting at a vertex
+that contain the endpoints of a centroid chord. Call their lengths
+$p,q$ and the fractions traversed from that vertex $u,v\in(0,1]$.
+In the basis of the two side vectors the centroid is $(1/3,1/3)$.
+The intercept equation gives $1/u+1/v=3$, including a vertex endpoint.
+Cauchy's inequality yields
+\[
+ pu+qv\ \ge\ \frac{(\sqrt p+\sqrt q)^2}{3}
+ \ \ge\ \frac{(\sqrt b+\sqrt c)^2}{3}.
+\]
+The other arc contains the entire third side. If that side has length
+$c$, then $p,q\ge b$ and $u+v\le3/2$ by
+$(1-u)(1-v)\ge0$ and $3uv=u+v$. Its length is at least
+$c+b(2-u-v)\ge c+b/2$. Otherwise it is at least $b$.
+The median to the middle side gives the upper bound $c+b/2$ for the
+minimum. After division by the perimeter these bounds squeeze the
+minimum to $3/10$.
+
+For any such convex body the centroid is interior. Indeed it belongs to
+the body by convexity and closedness, and a supporting line there would
+give an inward signed distance with positive area average and zero
+value at the centroid. Hence each cut meets the boundary in just two
+points. The two fractions sum to one, so the smaller is at most $1/2$.
+The minimum exists by dominated convergence on the boundary as the
+unit normal varies over the circle. For a centrally symmetric body the
+half-turn about its center fixes the centroid and exchanges the arcs,
+so both fractions equal $1/2$.
+
+\small
+\textbf{Verification.} The accompanying Lean proofs
+\texttt{Winternitz.counterexample} and \texttt{Winternitz.witness}
+verify Section~1 from area integrals and Hausdorff measure.
+Sections 2 and 3 are separate analytic observations.
+
+\textbf{Contributions.} Bowen Zuo provided the ideas, decisions and methods
+and coordinated the research. Xiaojuan Luo supervised the research direction.
+AI assisted with code, verification and drafting. No funding was received.
+
+\textbf{Correspondence.} Xiaojuan Luo, \texttt{luoxj@ecust.edu.cn}.
+Bowen Zuo, \texttt{blackwhitez246@gmail.com}.
+
+\begin{thebibliography}{1}
+\bibitem{BC} A.~Berele and S.~Catoiu,
+\emph{The Perimeter Winternitz Theorem in a Triangle},
+\href{https://arxiv.org/abs/2603.23653v1}{arXiv:2603.23653v1}, 24 March 2026.
+\end{thebibliography}
+\end{document}

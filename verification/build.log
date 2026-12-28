@@ -1,0 +1,14 @@
+Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+first byte match
+geometry byte match
+lean -j1 -DwarningAsError=true Winternitz exit 0 3.794 s
+lean -j1 -DwarningAsError=true Contract exit 0 1.459 s
+lean -j1 -DwarningAsError=true Audit exit 0 1.362 s
+All 50 type and axiom records match the baseline byte for byte. Changed type rejected.
+expected type mismatch threshold
+expected type mismatch chord
+expected type mismatch centroid
+leanchecker -v Winternitz exit 0
+leanchecker -v Contract exit 0
+leanchecker -v Audit exit 0
+audit SHA256 4d8a9c1514e52465287a3d6100bb389ac9721368f80d2738220d827ba4779497

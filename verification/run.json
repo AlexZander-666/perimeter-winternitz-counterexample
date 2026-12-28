@@ -1,0 +1,69 @@
+{
+  "arch": "aarch64",
+  "audit_sha256": "4d8a9c1514e52465287a3d6100bb389ac9721368f80d2738220d827ba4779497",
+  "build_log_sha256": "7dda30d405c036803a4f38ac3e70f4bf840fdb48642fbae98730e4226e51ca3c",
+  "cache": "Precompiled pinned dependencies. All three local modules rebuilt from source.",
+  "claims": [
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "canonical_declaration": "Canonical.Refutation",
+      "claim_id": "perimeter-winternitz-lower-bound",
+      "lean_file": "formal/Winternitz.lean",
+      "natural_statement": "There is a compact convex body with nonempty interior in the Euclidean plane and a line through its area centroid such that a closed half-plane bounded by this line contains less than 3/10 of the original perimeter. A triangle of area 5 gives the fraction (1 + sqrt(26))/(1 + 2 sqrt(26) + sqrt(101)).",
+      "proof_declaration": "Winternitz.counterexample",
+      "proof_targets": {
+        "Winternitz.counterexample": "Canonical.Refutation",
+        "Winternitz.witness": "Canonical.Witness"
+      },
+      "statement_hash": "0920713588cf001f15cfad83455d0dcb6087e0799229c639fe9d05e0f18809d7"
+    }
+  ],
+  "clean_build": true,
+  "command": "python3 -IBu verify.py test-output",
+  "dependency_commits": {
+    "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f",
+    "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+    "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+    "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+    "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+    "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+    "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957"
+  },
+  "exit_code": 0,
+  "external_computational_certificate": {
+    "depends_on_external_certificate": false,
+    "reason": "All geometric data and inequalities follow in Lean from the explicit half-planes. Neither Python calculation is a premise.",
+    "status": "PASS"
+  },
+  "git": "git version 2.43.0",
+  "hardware": "NVIDIA DGX Spark",
+  "host": "spark-8f40",
+  "kernel_log": "verification/kernel.log",
+  "kernel_log_sha256": "9506616a75d3323a81b8503c190d5de87b0fa290526e2d9e3d601b4e5d828609",
+  "lean": "Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "local_replay_modules": [
+    "Winternitz",
+    "Contract",
+    "Audit"
+  ],
+  "project_module_count": 3,
+  "project_source_sha256": {
+    "formal/Audit.lean": "8d1a791a710d496cde855f724bf3becf2be4e18f8434e0ad5cf6dc8e5a8a4c5c",
+    "formal/Contract.lean": "4fb5771d1889c093107ff476ec557f615eb1fe3c42e460f3832eb76257296b06",
+    "formal/Winternitz.lean": "040bb9b6d13cd4628ffe725f0493db303cfe709bada4d16751cc6319d664fd95",
+    "formal/lake-manifest.json": "30c37c75f63357af1ecefb15a1b464115486fb7a751d53779f69c5c95dfbba3c",
+    "formal/lakefile.toml": "c244aea58006dd53580b33c350038b576aea96797d62aa0a964a509972c1fe82",
+    "formal/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+  },
+  "python": "3.12.3",
+  "schema": "spark-local-lean-v1",
+  "source_commit": "2852bd855d16bcd734001d83307686ae4dd909cc",
+  "source_repo": "AlexZander-666/perimeter-winternitz-counterexample",
+  "threads": 1
+}

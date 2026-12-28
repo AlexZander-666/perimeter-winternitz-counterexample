@@ -1,0 +1,35 @@
+def Canonical.Refutation : Prop :=
+¬∀ (S : Set Winternitz.Plane),
+    IsCompact S →
+      Convex ℝ S →
+        (interior S).Nonempty →
+          ∀ (a b c : ℝ),
+            a ≠ 0 ∨ b ≠ 0 →
+              a * ((∫ (p : Winternitz.Plane) in S, WithLp.fst p) / MeasureTheory.volume.real S) +
+                    b * ((∫ (p : Winternitz.Plane) in S, WithLp.snd p) / MeasureTheory.volume.real S) =
+                  c →
+                3 / 10 * (MeasureTheory.Measure.hausdorffMeasure 1).real (frontier S) ≤
+                  (MeasureTheory.Measure.hausdorffMeasure 1).real
+                    (frontier S ∩ {p | a * WithLp.fst p + b * WithLp.snd p ≤ c})
+'Canonical.Refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Canonical.Witness : Prop :=
+∃ S a b c,
+  IsCompact S ∧
+    Convex ℝ S ∧
+      (interior S).Nonempty ∧
+        MeasureTheory.volume.real S = 5 ∧
+          Winternitz.center S = Winternitz.pt 1 (10 / 3) ∧
+            Winternitz.center S ∈ interior S ∧
+              (a ≠ 0 ∨ b ≠ 0) ∧
+                a * WithLp.fst (Winternitz.center S) + b * WithLp.snd (Winternitz.center S) = c ∧
+                  0 < Winternitz.length (frontier S) ∧
+                    (MeasureTheory.Measure.hausdorffMeasure 1) (frontier S) ≠ ⊤ ∧
+                      Winternitz.side S a b c ∩ Winternitz.side S (-a) (-b) (-c) =
+                          {Winternitz.pt 1 0, Winternitz.pt 1 5} ∧
+                        Winternitz.length (Winternitz.side S a b c) = 1 + √26 ∧
+                          Winternitz.length (Winternitz.side S (-a) (-b) (-c)) = √101 + √26 ∧
+                            Winternitz.length (frontier S) = 1 + 2 * √26 + √101 ∧
+                              Winternitz.length (Winternitz.side S a b c) / Winternitz.length (frontier S) < 3 / 10
+'Canonical.Witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Winternitz.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Winternitz.witness' depends on axioms: [propext, Classical.choice, Quot.sound]

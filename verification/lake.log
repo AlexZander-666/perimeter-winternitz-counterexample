@@ -1,0 +1,2 @@
+'Winternitz.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Winternitz.witness' depends on axioms: [propext, Classical.choice, Quot.sound]

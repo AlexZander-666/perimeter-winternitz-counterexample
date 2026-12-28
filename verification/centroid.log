@@ -1,0 +1,16 @@
+<stdin>:12:2: error: Type mismatch
+  counterexample
+has type
+  ¬Claim
+but is expected to have type
+  ¬∀ (S : Set Plane),
+      IsCompact S →
+        Convex ℝ S →
+          (interior S).Nonempty →
+            ∀ (a b c : ℝ),
+              a ≠ 0 ∨ b ≠ 0 →
+                a * ((∫ (p : Plane) in S, WithLp.snd p) / volume.real S) +
+                      b * ((∫ (p : Plane) in S, WithLp.snd p) / volume.real S) =
+                    c →
+                  3 / 10 * μH[1].real (frontier S) ≤
+                    μH[1].real (frontier S ∩ {p | a * WithLp.fst p + b * WithLp.snd p ≤ c})
